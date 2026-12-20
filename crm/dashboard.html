@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CRM | SC Real Estate</title><link rel="stylesheet" href="../css/styles.css"><script type="module" src="./dashboard.js"></script></head>
+<body class="crm-body"><main class="crm-wrap">
+<header class="crm-top"><div><a class="brand" href="../index.html"><span class="brand-mark">SC</span><span>REAL ESTATE<small>CRM · ÁREA PRIVADA</small></span></a><h1 style="font-size:36px;margin:22px 0 0">Painel de gestão</h1><p class="muted" id="user-label">A validar sessão…</p></div><div class="crm-actions"><a class="button button-dark" href="../index.html">Ver website</a><button class="button button-gold" id="logout-button">Terminar sessão</button></div></header>
+<section class="crm-panel"><h2>Contactos recebidos</h2><p class="muted">Os contactos enviados pelos formulários do website aparecem nesta lista. Cada consultor apenas vê os registos que lhe estão atribuídos; a administração vê todos.</p><div id="leads-container" class="crm-table-wrap"><p class="muted">A carregar…</p></div></section>
+<section class="crm-panel"><h2>Adicionar imóvel</h2><p class="muted">Os imóveis ficam privados até serem publicados pela opção correspondente.</p><form id="property-form" class="crm-form">
+<label>Título<input name="title" required maxlength="180"></label>
+<label>Finalidade<select name="purpose"><option>Compra</option><option>Arrendamento</option><option>Empreendimentos Exclusivos</option></select></label>
+<label>Concelho<input name="municipality" required maxlength="100"></label>
+<label>Tipologia<input name="typology" maxlength="40" placeholder="T2, T3…"></label>
+<label>Preço (€)<input name="price" type="number" min="0" step="1" required></label>
+<label>Área (m²)<input name="area_m2" type="number" min="0" step="0.1"></label>
+<label>Certificado energético<input name="energy_certificate" maxlength="20"></label>
+<label>URL da fotografia<input name="photo_url" type="url" placeholder="https://…"></label>
+<label>Descrição<input name="description" maxlength="1200"></label>
+<div class="crm-actions"><button class="button button-gold" type="submit">Guardar imóvel</button><span id="property-feedback" role="status"></span></div></form></section>
+<section class="crm-panel"><h2>Carteira de imóveis</h2><div id="properties-container" class="crm-table-wrap"><p class="muted">A carregar…</p></div></section>
+</main></body></html>
