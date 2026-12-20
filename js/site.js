@@ -21,7 +21,7 @@ async function loadProperties() {
   for (const target of targets) {
     const box=$(target.id); if(!box) continue;
     if(!supabaseConfigured){box.innerHTML='<div class="empty-state">A ligação à base de dados ainda não foi configurada. Consulte o guia de instalação.</div>';continue;}
-    let query=supabase.from("properties").select("id,title,purpose,municipality,typology,price,area_m2,photo_url,description").eq("is_published",true).order("created_at",{ascending:false});
+    let query=supabase.from("properties").select("id,title,purpose,municipality,typology,price,area_m2,photo_url,description").eq("published",true).order("created_at",{ascending:false});
     if(target.purpose) query=query.eq("purpose",target.purpose); else query=query.neq("purpose","Empreendimentos Exclusivos");
     const {data,error}=await query;
     if(error){box.innerHTML='<p class="muted">Não foi possível carregar os imóveis de momento.</p>';continue;}

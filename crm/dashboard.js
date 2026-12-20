@@ -25,13 +25,13 @@ async function loadLeads(){
  }));
 }
 async function loadProperties(){
- const box=$("properties-container");const {data,error}=await supabase.from("properties").select("id,title,purpose,municipality,price,is_published").order("created_at",{ascending:false}).limit(250);
+ const box=$("properties-container");const {data,error}=await supabase.from("properties").select("id,title,purpose,municipality,price,published").order("created_at",{ascending:false}).limit(250);
  if(error){box.innerHTML='<p class="error">Não foi possível carregar imóveis.</p>';return;}
  if(!data?.length){box.innerHTML='<div class="empty-state">Ainda não existem imóveis registados.</div>';return;}
- box.innerHTML=`<table><thead><tr><th>Imóvel</th><th>Localização</th><th>Preço</th><th>Site</th><th>Ação</th></tr></thead><tbody>${data.map(p=>`<tr><td><strong>${esc(p.title)}</strong><br><span class="muted">${esc(p.purpose)}</span></td><td>${esc(p.municipality)}</td><td>${money(p.price)}</td><td>${p.is_published?"Publicado":"Privado"}</td><td><button class="button button-dark" data-publish="${p.id}" data-state="${p.is_published}">${p.is_published?"Retirar":"Publicar"}</button></td></tr>`).join("")}</tbody></table>`;
+ box.innerHTML=`<table><thead><tr><th>Imóvel</th><th>Localização</th><th>Preço</th><th>Site</th><th>Ação</th></tr></thead><tbody>${data.map(p=>`<tr><td><strong>${esc(p.title)}</strong><br><span class="muted">${esc(p.purpose)}</span></td><td>${esc(p.municipality)}</td><td>${money(p.price)}</td><td>${p.published?"Publicado":"Privado"}</td><td><button class="button button-dark" data-publish="${p.id}" data-state="${p.published}">${p.published?"Retirar":"Publicar"}</button></td></tr>`).join("")}</tbody></table>`;
  box.querySelectorAll("[data-publish]").forEach(btn=>btn.addEventListener("click",async()=>{
    const next=btn.dataset.state!=="true";btn.disabled=true;
-   const {error}=await supabase.from("properties").update({is_published:next}).eq("id",btn.dataset.publish);
+   const {error}=await supabase.from("properties").update({published:next}).eq("id",btn.dataset.publish);
    btn.disabled=false;if(error){btn.textContent="Sem permissão";return;}await loadProperties();
  }));
 }

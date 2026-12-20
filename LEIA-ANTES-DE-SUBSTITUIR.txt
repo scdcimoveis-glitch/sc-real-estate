@@ -1,0 +1,22 @@
+SC REAL ESTATE — PATCH DE CORREÇÃO DE CARREGAMENTO
+
+IMPORTANTE: este pacote contém APENAS os ficheiros que devem ser atualizados.
+Não substitua o repositório inteiro.
+
+1) No Supabase > SQL Editor, faça primeiro uma cópia de segurança e execute
+   supabase/migration-corrigir-carregamento-2026-12.sql.
+   A migração usa ADD COLUMN IF NOT EXISTS e não apaga tabelas/registos.
+
+2) No GitHub, substitua apenas estes ficheiros mantendo exatamente os caminhos:
+   - crm/dashboard.js
+   - js/site.js
+
+3) NÃO substitua js/supabase.js: mantenha a configuração atual do Project URL
+   e da chave publishable que já está a funcionar no seu projeto.
+
+4) Depois do commit, aguarde o GitHub Pages publicar e faça Ctrl+F5.
+
+5) Teste login Master, listagem de imóveis, listagem de contactos e publicação
+   de um imóvel. Se surgir erro, abra F12 > Network > pedido vermelho > Response.
+
+Nunca coloque sb_secret_ ou service_role no frontend ou no GitHub.
